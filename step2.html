@@ -105,8 +105,8 @@
         <!-- Center: Feature Selection Checklist -->
         <div class="lg:col-span-4 rounded-xl border-2 border-indigo-200 bg-white p-4 shadow-sm">
           <div class="flex items-center justify-between pb-2 mb-3 border-b border-slate-200">
-            <h3 class="font-extrabold text-slate-800 text-base">選擇 1 ~ 3 個關鍵特徵</h3>
-            <span id="selectedCountBadge" class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold">已選 0 / 3</span>
+            <h3 class="font-extrabold text-slate-800 text-base">Choose 1 ~ 3 Features</h3>
+            <span id="selectedCountBadge" class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold"> 0 / 3</span>
           </div>
           <div id="featureList" class="space-y-2.5"></div>
         </div>
@@ -125,7 +125,7 @@
       <div class="flex justify-end">
         <button id="submitBtn" type="button" disabled
           class="px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-extrabold text-base shadow-sm transition">
-          完成特徵選取 (Confirm Selected Features)
+          Confirm Selected Features
         </button>
       </div>
     </section>
@@ -135,7 +135,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-200">
         <div>
           <span id="resultTopicBadge" class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold mb-1"></span>
-          <h2 class="text-2xl font-extrabold text-slate-900">Step 2 特徵選取結果</h2>
+          <h2 class="text-2xl font-extrabold text-slate-900">Step 2 Score</h2>
         </div>
         <span id="resultStudentBadge" class="px-4 py-2 rounded-xl bg-slate-900 text-white font-extrabold text-base"></span>
       </div>
@@ -156,8 +156,8 @@
         </div>
         <p id="scaffoldSentence1" class="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed"></p>
         <p class="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed mt-3">
-          My feature score is <span id="blankScore" class="scaffold-blank"></span>.
-          That is <span id="blankLevel" class="scaffold-blank"></span>.
+          I got <span id="blankScore" class="scaffold-blank"></span> points.
+          That's a <span id="blankLevel" class="scaffold-blank"></span> score.
         </p>
 
         <div class="mt-6">
@@ -168,7 +168,7 @@
       <!-- Pause Reminder -->
       <div class="rounded-xl bg-slate-900 text-white p-4 flex flex-wrap items-center justify-between gap-3">
         <p class="text-sm sm:text-base font-semibold">
-          Step2 is finished! Please wait for my instructions before moving on to step3
+          Step2 is finished!
         </p>
         <button id="editAgainBtn" type="button"
           class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-100">
@@ -202,36 +202,36 @@
         badgeText: 'Unpeeled vs. Peeled',
         badgeCls: 'bg-emerald-100 text-emerald-800',
         heading: 'Step 2: Extract Features — Unpeeled vs. Peeled',
-        subtitle: '觀察左右兩邊的水果，選出 1 ~ 3 個最能分辨「連皮吃」與「去皮吃」的特徵。',
-        catATitle: 'Eat with the skin on (連皮吃)',
-        catBTitle: 'Peel before eating (去皮吃)',
+        subtitle: '觀察左右兩邊的水果，選出 1 ~ 3 個最能分辨它們的特徵。',
+        catATitle: 'Unpeeled',
+        catBTitle: 'Peeled',
         catASpecies: ['apple', 'grape', 'strawberry', 'waxapple', 'guava'],
         catBSpecies: ['banana', 'orange', 'mango', 'kiwi', 'dragonfruit'],
         features: [
-          { id: 'skin_thickness',  nameEn: 'Skin Thickness',  nameZh: '果皮厚薄',       weight: 40, desc: '薄皮 vs. 厚硬外皮' },
-          { id: 'surface_texture', nameEn: 'Surface Texture', nameZh: '表面質感',       weight: 35, desc: '光滑細緻 vs. 粗糙/絨毛/鱗片' },
-          { id: 'peel_pattern',    nameEn: 'Skin Pattern',    nameZh: '果皮紋理與孔洞', weight: 25, desc: '毛孔、條紋或果鱗結構' },
-          { id: 'shape',           nameEn: 'Fruit Shape',     nameZh: '水果形狀',       weight: 15, desc: '圓形、長形或特殊外型' },
-          { id: 'size',            nameEn: 'Fruit Size',      nameZh: '水果大小',       weight: 10, desc: '大型水果 vs. 小型水果' },
-          { id: 'color',           nameEn: 'Fruit Color',     nameZh: '水果顏色',       weight: 10, desc: '紅、黃、綠、橘等外觀色彩' }
+          { id: 'skin_thickness',  nameEn: 'Thickness',  nameZh: '果皮厚薄',       weight: 40, desc: '薄皮 vs. 厚硬外皮' },
+          { id: 'surface_texture', nameEn: 'Texture', nameZh: '表面質感',       weight: 35, desc: '光滑細緻 vs. 粗糙/絨毛/鱗片' },
+          { id: 'peel_pattern',    nameEn: 'Roughness',    nameZh: '果皮紋理', weight: 25, desc: '毛孔、條紋或果鱗結構' },
+          { id: 'shape',           nameEn: 'Shape',     nameZh: '水果形狀',       weight: 15, desc: '圓形、長形或特殊外型' },
+          { id: 'size',            nameEn: 'Size',      nameZh: '水果大小',       weight: 10, desc: '大型水果 vs. 小型水果' },
+          { id: 'color',           nameEn: 'Color',     nameZh: '水果顏色',       weight: 10, desc: '紅、黃、綠、橘等外觀色彩' }
         ]
       },
       climate: {
         id: 'climate',
         badgeText: 'Tropical vs. Temperate',
         badgeCls: 'bg-sky-100 text-sky-800',
-        heading: 'Step 2: Extract Features — Tropical vs. Temperate Fruits',
-        subtitle: '觀察左右兩邊的水果，選出 1 ~ 3 個最能分辨「熱帶水果」與「溫帶水果」的特徵。',
-        catATitle: 'Tropical Fruit (熱帶水果)',
-        catBTitle: 'Temperate Fruit (溫帶水果)',
+        heading: 'Step 2: Extract Features — Tropical Fruits vs. Temperate Fruits',
+        subtitle: '觀察左右兩邊的水果，選出 1 ~ 3 個最能分辨它們的特徵。',
+        catATitle: 'Tropical Fruit',
+        catBTitle: 'Temperate Fruit',
         catASpecies: ['waxapple', 'guava', 'banana', 'mango', 'dragonfruit'],
         catBSpecies: ['apple', 'grape', 'strawberry', 'kiwi', 'peach'],
         features: [
-          { id: 'skin_structure',  nameEn: 'Special Peel',  nameZh: '厚皮或特殊果鱗', weight: 40, desc: '厚皮、鱗片或保護性硬殼（熱帶常見）' },
-          { id: 'color_vividness', nameEn: 'Exotic Color',  nameZh: '鮮豔熱帶色澤',   weight: 35, desc: '亮黃、桃紅、翠綠等高飽和果皮色澤' },
-          { id: 'fruit_shape',     nameEn: 'Unique Shape',  nameZh: '特殊果形結構',   weight: 25, desc: '彎曲、鐘形、星形 vs. 圓形或小漿果' },
-          { id: 'fruit_size',      nameEn: 'Fruit Size',    nameZh: '果實大小',       weight: 15, desc: '單顆大小差異（部分小果容易混淆）' },
-          { id: 'stem_leaf',       nameEn: 'Stem & Leaf',   nameZh: '蒂頭與葉片',     weight: 10, desc: '果蒂或葉片外觀' },
+          { id: 'skin_structure',  nameEn: 'Skin',  nameZh: '厚皮或特殊果鱗', weight: 40, desc: '厚皮、鱗片或保護性硬殼（熱帶常見）' },
+          { id: 'color_vividness', nameEn: 'Color',  nameZh: '鮮豔熱帶色澤',   weight: 35, desc: '亮黃、桃紅、翠綠等高飽和果皮色澤' },
+          { id: 'fruit_shape',     nameEn: 'Shape',  nameZh: '特殊果形結構',   weight: 25, desc: '彎曲、鐘形、星形 vs. 圓形或小漿果' },
+          { id: 'fruit_size',      nameEn: 'Size',    nameZh: '果實大小',       weight: 15, desc: '單顆大小差異（部分小果容易混淆）' },
+          { id: 'stem_leaf',       nameEn: 'Leafs',   nameZh: '蒂頭與葉片',     weight: 10, desc: '果蒂或葉片外觀' },
           { id: 'glossiness',      nameEn: 'Glossiness',    nameZh: '表面光澤度',     weight: 10, desc: '反光程度' }
         ]
       }
@@ -480,7 +480,7 @@
           en.textContent = fruit.nameEn;
           const zh = document.createElement('div');
           zh.className = 'text-[11px] text-slate-500 text-center';
-          zh.textContent = fruit.nameZh;
+          //zh.textContent = fruit.nameZh;
           card.appendChild(img);
           card.appendChild(en);
           card.appendChild(zh);
@@ -524,8 +524,8 @@
 
         const textWrap = document.createElement('div');
         textWrap.innerHTML = `
-          <div class="font-extrabold text-sm text-slate-900">${feat.nameEn} <span class="text-slate-600 font-semibold">(${feat.nameZh})</span></div>
-          <div class="text-xs text-slate-500 mt-0.5">${feat.desc}</div>
+          <div class="font-extrabold text-sm text-slate-900">${feat.nameEn} <!--<span class="text-slate-600 font-semibold">(${feat.nameZh})</span>--></div>
+          <!--<div class="text-xs text-slate-500 mt-0.5">${feat.desc}</div>-->
         `;
 
         item.appendChild(checkbox);
@@ -533,14 +533,14 @@
         list.appendChild(item);
       });
 
-      document.getElementById('selectedCountBadge').textContent = `已選 ${selectedFeatureIds.length} / 3`;
+      document.getElementById('selectedCountBadge').textContent = ` ${selectedFeatureIds.length} / 3`;
       document.getElementById('submitBtn').disabled = (selectedFeatureIds.length === 0);
     }
 
     function getLevelFromScore(score) {
       if (score >= 90) return 'perfect';
       if (score >= 75) return 'excellent';
-      if (score >= 55) return 'good';
+      if (score >= 55) return 'great';
       return 'low';
     }
 
@@ -587,7 +587,7 @@
         featureScore,
         level,
         selectedFeatures: selectedFeatureIds.slice(),
-        selectedLabels: chosenObjs.map(f => `${f.nameEn} (${f.nameZh})`)
+        selectedLabels: chosenObjs.map(f => `${f.nameEn}`)
       };
 
       const btn = document.getElementById('submitBtn');

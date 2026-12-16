@@ -112,7 +112,7 @@
       <div id="poolZone" data-zone="pool"
         class="drop-zone min-h-[144px] p-4 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 mb-5">
         <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
-          待分類水果圖片區 (Unclassified Fruits) — 拖曳圖片，或點選圖片再點分類框
+          Unclassified Fruits — 拖曳圖片，或點選圖片再點分類框
         </div>
         <div id="poolGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
       </div>
@@ -160,7 +160,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-200">
         <div>
           <span id="resultTopicBadge" class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold mb-1"></span>
-          <h2 class="text-2xl font-extrabold text-slate-900">Step 1 分類結果</h2>
+          <h2 class="text-2xl font-extrabold text-slate-900">Step 1 Score</h2>
         </div>
         <span id="resultStudentBadge" class="px-4 py-2 rounded-xl bg-slate-900 text-white font-extrabold text-base"></span>
       </div>
@@ -180,7 +180,7 @@
           English Speaking
         </div>
         <p class="text-2xl sm:text-3xl font-bold text-slate-900 leading-relaxed">
-          I got <span id="blankScore" class="scaffold-blank"></span>.
+          I got <span id="blankScore" class="scaffold-blank"></span> points.
           That is a <span id="blankLevel" class="scaffold-blank"></span> score.
         </p>
 
@@ -204,7 +204,7 @@
       <!-- Pause Reminder -->
       <div class="rounded-xl bg-slate-900 text-white p-4 flex flex-wrap items-center justify-between gap-3">
         <p class="text-sm sm:text-base font-semibold">
-          Step1 is finished! Please wait for my instructions before moving on to step2.
+          Step1 is finished!
         </p>
         <button id="editAgainBtn" type="button"
           class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-100">
@@ -238,26 +238,26 @@
         id: 'skin',
         badgeText: 'Unpeeled vs. Peeled',
         badgeCls: 'bg-emerald-100 text-emerald-800',
-        heading: 'Step 1: Eat with the skin on / Peel before eating (連皮吃/ 去皮吃)',
-        subtitle: '請觀察圖片，將下方 10 張水果分類為「連皮吃」或「去皮吃」。',
-        catA: { title: 'Unpeeled (連皮吃)', desc: 'Thin skin, usually washed and eaten directly', species: ['apple', 'grape', 'strawberry', 'waxapple', 'guava'] },
-        catB: { title: 'Peeled (去皮吃)', desc: 'Thick or tough peel, usually removed before eating', species: ['banana', 'orange', 'mango', 'kiwi', 'dragonfruit'] }
+        heading: 'Step 1: Classify — Unpeeled vs. Peeled',
+        subtitle: '',
+        catA: { title: 'Unpeeled', desc: 'Eat with the skin on', species: ['apple', 'grape', 'strawberry', 'waxapple', 'guava'] },
+        catB: { title: 'Peeled', desc: 'Peel before eating', species: ['banana', 'orange', 'mango', 'kiwi', 'dragonfruit'] }
       },
       climate: {
         id: 'climate',
         badgeText: 'Tropical vs. Temperate',
         badgeCls: 'bg-sky-100 text-sky-800',
-        heading: 'Step 1: Tropical vs. Temperate Fruits (熱帶水果 vs. 溫帶水果)',
-        subtitle: '請觀察圖片，將下方 10 張水果分類為「熱帶水果」或「溫帶水果」。',
-        catA: { title: 'Tropical Fruit (熱帶水果)', desc: 'Grows in warm, humid tropical regions', species: ['waxapple', 'guava', 'banana', 'mango', 'dragonfruit'] },
-        catB: { title: 'Temperate Fruit (溫帶水果)', desc: 'Grows in cooler four-season temperate regions', species: ['apple', 'grape', 'strawberry', 'kiwi', 'peach'] }
+        heading: 'Step 1: Classify — Tropical Fruits vs. Temperate Fruits',
+        subtitle: '',
+        catA: { title: 'Tropical Fruit', desc: 'Grows in warm, humid tropical regions', species: ['waxapple', 'guava', 'banana', 'mango', 'dragonfruit'] },
+        catB: { title: 'Temperate Fruit', desc: 'Grows in cooler four-season temperate regions', species: ['apple', 'grape', 'strawberry', 'kiwi', 'peach'] }
       }
     };
 
     const LEVEL_RULES = [
       { id: 'perfect',   rangeText: '100',     label: 'perfect',   check: (s) => s === 100 },
       { id: 'excellent', rangeText: '80 - 90', label: 'excellent', check: (s) => s >= 80 && s < 100 },
-      { id: 'good',      rangeText: '60 - 70', label: 'good',      check: (s) => s >= 60 && s < 80 },
+      { id: 'great',      rangeText: '60 - 70', label: 'great',      check: (s) => s >= 60 && s < 80 },
       { id: 'low',       rangeText: '< 60',    label: 'low',       check: (s) => s < 60 }
     ];
 
@@ -623,8 +623,8 @@
         levelGrid.appendChild(cell);
       });
 
-      document.getElementById('summaryCatATitle').textContent = `你分類為 ${topic.catA.title}`;
-      document.getElementById('summaryCatBTitle').textContent = `你分類為 ${topic.catB.title}`;
+      document.getElementById('summaryCatATitle').textContent = `${topic.catA.title}`;
+      document.getElementById('summaryCatBTitle').textContent = `${topic.catB.title}`;
 
       const renderThumbnails = (ids, containerId) => {
         const box = document.getElementById(containerId);

@@ -180,8 +180,8 @@
           English Speaking
         </div>
         <p class="text-2xl sm:text-3xl font-bold text-slate-900 leading-relaxed">
-          My classification score is <span id="blankScore" class="scaffold-blank"></span>.
-          That is <span id="blankLevel" class="scaffold-blank"></span>.
+          I got <span id="blankScore" class="scaffold-blank"></span>.
+          That is a <span id="blankLevel" class="scaffold-blank"></span> score.
         </p>
 
         <div class="mt-6">
@@ -204,7 +204,7 @@
       <!-- Pause Reminder -->
       <div class="rounded-xl bg-slate-900 text-white p-4 flex flex-wrap items-center justify-between gap-3">
         <p class="text-sm sm:text-base font-semibold">
-          已完成 Step 1！請等待老師指示再進入 Step 2。
+          Step1 is finished! Please wait for my instructions before moving on to step2.
         </p>
         <button id="editAgainBtn" type="button"
           class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-100">
@@ -236,12 +236,12 @@
     const TOPICS = {
       skin: {
         id: 'skin',
-        badgeText: 'Edible Skin vs. Peel to Eat',
+        badgeText: 'Unpeeled vs. Peeled',
         badgeCls: 'bg-emerald-100 text-emerald-800',
-        heading: 'Step 1: Edible Skin vs. Peel to Eat (連皮吃 vs. 去皮吃)',
+        heading: 'Step 1: Eat with the skin on / Peel before eating (連皮吃/ 去皮吃)',
         subtitle: '請觀察圖片，將下方 10 張水果分類為「連皮吃」或「去皮吃」。',
-        catA: { title: 'Edible Skin (連皮吃)', desc: 'Thin skin, usually washed and eaten directly', species: ['apple', 'grape', 'strawberry', 'waxapple', 'guava'] },
-        catB: { title: 'Peel to Eat (去皮吃)', desc: 'Thick or tough peel, usually removed before eating', species: ['banana', 'orange', 'mango', 'kiwi', 'dragonfruit'] }
+        catA: { title: 'Unpeeled (連皮吃)', desc: 'Thin skin, usually washed and eaten directly', species: ['apple', 'grape', 'strawberry', 'waxapple', 'guava'] },
+        catB: { title: 'Peeled (去皮吃)', desc: 'Thick or tough peel, usually removed before eating', species: ['banana', 'orange', 'mango', 'kiwi', 'dragonfruit'] }
       },
       climate: {
         id: 'climate',

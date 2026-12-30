@@ -71,7 +71,7 @@
       <div class="mt-6">
         <button id="loadPeerBtn" type="button"
           class="px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base shadow-sm transition">
-          開始篩選特徵 (Start)
+          Start
         </button>
       </div>
     </section>
@@ -125,7 +125,7 @@
       <div class="flex justify-end">
         <button id="submitBtn" type="button" disabled
           class="px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-extrabold text-base shadow-sm transition">
-          Confirm Selected Features
+          Submit
         </button>
       </div>
     </section>
@@ -143,7 +143,7 @@
       <!-- Feature Score Banner -->
       <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-5 mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Feature Efficiency (特徵選取效率)</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Feature Efficiency</div>
           <div id="scoreBigText" class="text-3xl sm:text-4xl font-black text-indigo-950 mt-1"></div>
         </div>
         <div id="diagnosisText" class="text-sm sm:text-base font-bold px-4 py-2 rounded-lg"></div>
@@ -413,7 +413,7 @@
 
       const loadBtn = document.getElementById('loadPeerBtn');
       loadBtn.disabled = true;
-      loadBtn.textContent = '載入資料中...';
+      loadBtn.textContent = 'Loading...';
 
       const localMyTopic = getLocalMyStep1Topic(studentId) || '';
       let fetched = null;
@@ -438,7 +438,7 @@
       selectedFeatureIds = [];
 
       loadBtn.disabled = false;
-      loadBtn.textContent = '開始篩選特徵 (Start)';
+      loadBtn.textContent = 'Start';
 
       document.getElementById('entrySection').classList.add('hidden');
       document.getElementById('resultSection').classList.add('hidden');
@@ -592,7 +592,7 @@
 
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
-      btn.textContent = '資料上傳中...';
+      btn.textContent = 'Uploading...';
 
       saveLocalStep2(payload);
 
@@ -610,7 +610,7 @@
         }
       }
 
-      btn.textContent = '完成特徵選取 (Confirm Selected Features)';
+      btn.textContent = 'Submit';
       renderResult(payload, chosenObjs);
     }
 

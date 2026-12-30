@@ -76,7 +76,7 @@
       <div class="mt-6">
         <button id="startStep3Btn" type="button"
           class="px-7 py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-base shadow-sm transition">
-          開始預測 (Start)
+          Start
         </button>
       </div>
     </section>
@@ -181,7 +181,7 @@
           </div>
           <button id="downloadPngBtn" type="button"
             class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm shadow-sm transition">
-            下載結算圖卡 (.png)
+            Download
           </button>
         </div>
 
@@ -201,7 +201,7 @@
         <!-- Strategy Advice Box -->
         <div class="mt-6 rounded-xl border-2 border-dashed border-blue-500 bg-blue-50/50 p-5">
           <div class="text-xs font-extrabold uppercase tracking-wider text-rose-600 mb-1">
-            Strategy Advice (模型優化建議)
+            Conclusion
           </div>
           <p id="adviceZh" class="text-sm sm:text-base font-bold text-slate-800"></p>
           <p id="adviceEn" class="text-lg sm:text-xl font-extrabold text-blue-800 mt-2"></p>
@@ -410,7 +410,7 @@
 
       const btn = document.getElementById('startStep3Btn');
       btn.disabled = true;
-      btn.textContent = '載入資料中...';
+      btn.textContent = 'Loading...';
 
       let fetched = null;
       if (GAS_URL) {
@@ -458,7 +458,7 @@
       finalPrediction = null;
 
       btn.disabled = false;
-      btn.textContent = '開始預測 (Start)';
+      btn.textContent = 'Start';
 
       document.getElementById('entrySection').classList.add('hidden');
       document.getElementById('resultSection').classList.add('hidden');
@@ -492,7 +492,7 @@
 
         const title = document.createElement('div');
         title.className = 'text-sm sm:text-base font-extrabold text-slate-800 mb-3';
-        title.innerHTML = `Is this picture's <span class="text-indigo-700">[ ${feat.nameEn} ]</span> closer to:`;
+        title.innerHTML = `This picture's <span class="text-indigo-700">[ ${feat.nameEn} ]</span> is closer to:`;
 
         const btnRow = document.createElement('div');
         btnRow.className = 'grid grid-cols-2 gap-3';
@@ -543,18 +543,19 @@
       if (isCorrect && s1Ok && s2Ok) {
         return {
           zh: '綜合評價：資料分類準確、特徵有效，且成功預測未知水果，你的 AI 模型非常穩定！',
-          en: 'My prediction is correct, and my AI model is stable.'
+          //en: 'My prediction is correct, and my AI model is stable.'
+		  en: 'Your prediction is perfect. You can think of being an AI designer.'
         };
       }
       if (isCorrect) {
         return {
           zh: '綜合評價：雖然這次預測正確，但前面步驟的分數偏低，建議優化分數較低的步驟以確保模型穩定。',
-          en: 'The result is correct, but I should optimize the low score part.'
+          en: 'Your prediction is correct, you\'ll get better if you practice more.'
         };
       }
       return {
         zh: '綜合評價：預測結果錯誤！請檢查是訓練資料標註有雜訊（Step 1），還是挑選的特徵不夠具代表性（Step 2）。',
-        en: 'My prediction is wrong, so I should improve my data or features.'
+        en: 'Your prediction is wrong, you should work on your logical thinking.'
       };
     }
 
@@ -585,7 +586,7 @@
 
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
-      btn.textContent = '資料上傳中...';
+      btn.textContent = 'Uploading...';
 
       try {
         const key = 'ai_fruit_lab_step3_v2';
@@ -608,7 +609,7 @@
         }
       }
 
-      btn.textContent = '送出預測並查看結算表 (Submit)';
+      btn.textContent = 'Submit';
       lastReportData = { payload, advice, step1: studentRecord.step1, step2: studentRecord.step2, testFruit: currentTestFruit, topicKey: activeTopicKey };
       renderSummary(lastReportData);
     }
@@ -703,7 +704,7 @@
         </tr>
       `;
 
-      document.getElementById('adviceZh').textContent = advice.zh;
+      //document.getElementById('adviceZh').textContent = advice.zh;
       document.getElementById('adviceEn').textContent = advice.en;
     }
 
@@ -725,7 +726,7 @@
       ctx.fillRect(0, 0, canvas.width, 96);
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 30px Inter, "Noto Sans TC", sans-serif';
-      ctx.fillText('AI Model Designer: Fruit Lab Report', 40, 56);
+      ctx.fillText('', 40, 56);
       ctx.fillStyle = '#5eead4';
       ctx.font = 'bold 26px Inter, "Noto Sans TC", sans-serif';
       ctx.textAlign = 'right';
@@ -787,13 +788,13 @@
       ctx.roundRect(40, 520, 960, 90, 14);
       ctx.fill();
       ctx.stroke();
-
+		
       ctx.fillStyle = '#1e3a8a';
       ctx.font = 'bold 20px Inter, "Noto Sans TC", sans-serif';
-      ctx.fillText('Strategy Advice: ' + advice.en, 66, 560);
-      ctx.fillStyle = '#334155';
+      ctx.fillText('Conclusion: ' + advice.en, 66, 576);
+      /*ctx.fillStyle = '#334155';
       ctx.font = '16px Inter, "Noto Sans TC", sans-serif';
-      ctx.fillText(advice.zh, 66, 592);
+      ctx.fillText(advice.zh, 66, 592);*/
 
       const link = document.createElement('a');
       link.download = `AI_Fruit_Report_${payload.studentId}.png`;

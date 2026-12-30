@@ -88,7 +88,7 @@
         </div>
         <button id="startStep1Btn" type="button"
           class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base shadow-sm transition">
-          開始分類 (Start)
+          Start
         </button>
       </div>
     </section>
@@ -150,7 +150,7 @@
       <div class="flex justify-end">
         <button id="submitBtn" type="button"
           class="px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-extrabold text-base shadow-sm transition">
-          送出分類結果 (Send Classification to AI)
+          Submit
         </button>
       </div>
     </section>
@@ -168,7 +168,7 @@
       <!-- Score Banner -->
       <div class="rounded-xl bg-blue-50 border border-blue-200 p-5 mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Rule Stability (訓練資料分類準確度)</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Rule Accuracy</div>
           <div id="scoreBigText" class="text-3xl sm:text-4xl font-black text-blue-900 mt-1"></div>
         </div>
         <div id="diagnosisText" class="text-sm sm:text-base font-bold px-4 py-2 rounded-lg"></div>
@@ -568,7 +568,7 @@
 
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
-      btn.textContent = '資料上傳中...';
+      btn.textContent = 'Uploading...';
 
       saveLocalStep1(payload);
 
